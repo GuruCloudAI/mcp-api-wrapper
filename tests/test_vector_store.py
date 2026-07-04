@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
-import math
 
 import pytest
 
-from mcp_api_wrapper.rag.types import DocChunk, DocFormat, SearchHit
-from mcp_api_wrapper.rag.vector_store import InMemoryVectorStore, _cosine_similarity
+from mcp_api_wrapper.rag.types import DocChunk, DocFormat
+from mcp_api_wrapper.rag.vector_store import (
+    InMemoryVectorStore,
+    _cosine_similarity,  # pyright: ignore[reportPrivateUsage] -- unit tests exercise the helper directly
+)
 
 
 def _make_chunk(content: str, section: str = "test") -> DocChunk:

@@ -7,18 +7,16 @@ import json
 import pytest
 
 from mcp_api_wrapper.config import Settings
-from mcp_api_wrapper.rag.doc_index import DocumentationIndex
-from mcp_api_wrapper.rag.embeddings import HashEmbeddingProvider
 from mcp_api_wrapper.rag.types import DocFormat
 from mcp_api_wrapper.server.main import (
-    _ServerState,
-    _handle_search_documentation,
+    _ServerState,  # pyright: ignore[reportPrivateUsage] -- unit tests drive the handler directly
+    _handle_search_documentation,  # pyright: ignore[reportPrivateUsage] -- unit tests drive the handler directly
     create_server,
 )
 
 
 def _make_settings(**overrides: object) -> Settings:
-    defaults = {
+    defaults: dict[str, object] = {
         "api_base_url": "http://test-api:8000",
         "auth_secret_key": "test-secret-key-at-least-32-chars!!",
         "rag_enabled": True,

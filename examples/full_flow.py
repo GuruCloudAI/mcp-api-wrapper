@@ -22,16 +22,13 @@ from __future__ import annotations
 
 import asyncio
 import json
-import sys
 from datetime import datetime, timezone
 
 import httpx
 import uvicorn
 
 from mcp_api_wrapper.api.example_api import create_example_api
-from mcp_api_wrapper.auth.token_service import TokenService
 from mcp_api_wrapper.config import Settings
-from mcp_api_wrapper.queue.message_queue import InMemoryMessageQueue
 from mcp_api_wrapper.schemas import (
     APIEvolutionRequest,
     APIEvolutionResponse,
@@ -40,11 +37,11 @@ from mcp_api_wrapper.schemas import (
 )
 from mcp_api_wrapper.rag.types import DocFormat
 from mcp_api_wrapper.server.main import (
-    _handle_get_auth_token,
-    _handle_get_documentation,
-    _handle_get_endpoints,
-    _handle_search_documentation,
-    _ServerState,
+    _handle_get_auth_token,  # pyright: ignore[reportPrivateUsage] -- example drives handlers directly
+    _handle_get_documentation,  # pyright: ignore[reportPrivateUsage] -- example drives handlers directly
+    _handle_get_endpoints,  # pyright: ignore[reportPrivateUsage] -- example drives handlers directly
+    _handle_search_documentation,  # pyright: ignore[reportPrivateUsage] -- example drives handlers directly
+    _ServerState,  # pyright: ignore[reportPrivateUsage] -- example drives handlers directly
 )
 
 
